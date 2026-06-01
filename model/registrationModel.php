@@ -71,7 +71,7 @@ class Registration {
             $query = "SELECT
                         c.categoryName,
                         COUNT(p.productId) AS total_products,
-                                                COALESCE(SUM(p.stock), 0) AS total_stock,
+                            COALESCE(SUM(p.stock), 0) AS total_stock,
                         SUM(CASE WHEN p.isFeatured = 1 THEN 1 ELSE 0 END) AS featured_products
                       FROM tbl_categories c
                       LEFT JOIN tbl_products p ON p.categoryId = c.categoryId

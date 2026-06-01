@@ -59,7 +59,7 @@ if(isset($_POST['fName'], $_POST['lName'], $_POST['suffix'], $_POST['email'], $_
                                 <tr>
                                     <td align="center">
                                         <div style="width: 100%; border: 1px solid #e3e2e0; border-radius: 10px; overflow: hidden; background-color: #efeeeb;">
-                                            <img src="https://i.ibb.co/8nLMgYqK/Tsarm-Logo.jpg" alt="TSARM Anik-Anik Shop Logo" width="100%" style="display: block; width: 100%; height: auto;" />                                        </div>
+                                            <img src="https://i.ibb.co/0yqrNHKk/Tsarm-Email.png" alt="TSARM Anik-Anik Shop Logo" width="100%" style="display: block; width: 100%; height: auto;" />                                        </div>
                                     </td>
                                 </tr>
                                 
@@ -104,11 +104,10 @@ HTML;
     );
 
     if ($result === true) {
-        // Output format matching your sweet alert expectations
-        echo "true";
-    } else {
-        echo "Failed: $result";
-    }
+            echo "Email sent successfully!";
+        } else {
+            echo "Failed: $result";
+        }
 
     exit;
             

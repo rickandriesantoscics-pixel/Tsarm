@@ -12,23 +12,6 @@ $totalOrders = $userManagement->getTotalOrders();
 $inventoryValue = $userManagement->getInventoryValue();
 $topSellingProducts = $userManagement->getTopSellingProducts();
 
-$pendingOrders = 0;
-$paidOrders = 0;
-$shippedOrders = 0;
-$deliveredOrders = 0;
-
-foreach($statusCards as $statusCard) {
-    if($statusCard['statusName'] == 'Pending') {
-        $pendingOrders = $statusCard['total_orders'];
-    } elseif($statusCard['statusName'] == 'Paid') {
-        $paidOrders = $statusCard['total_orders'];
-    } elseif($statusCard['statusName'] == 'Shipped') {
-        $shippedOrders = $statusCard['total_orders'];
-    } elseif($statusCard['statusName'] == 'Delivered') {
-        $deliveredOrders = $statusCard['total_orders'];
-    }
-}
-
 $categoryLabels = array_column($categoryCards, 'categoryName');
 $categoryData = array_column($categoryCards, 'total_stock');
 
@@ -173,23 +156,16 @@ $inventoryData = array_column($inventoryValue, 'inventory_value');
             </div>
         </div>
 
+        <div class="flex items-center mb-4">
+            <h4 class="font-serif text-lg text-on-surface">Order Status</h4>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <?php foreach($statusCards as $index => $statusCard) :  ?>
             <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0px_20px_40px_rgba(77,70,53,0.04)] border border-outline-variant/10">
-                <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">Pending Orders</p>
-                <h3 class="text-3xl font-serif text-on-surface"><?= $pendingOrders ?></h3>
+                <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1"><?= htmlspecialchars($statusCard['statusName']) ?> Orders</p>
+                <h3 class="text-3xl font-serif text-on-surface"><?= $statusCard['total_orders'] ?></h3>
             </div>
-            <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0px_20px_40px_rgba(77,70,53,0.04)] border border-outline-variant/10">
-                <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">Paid Orders</p>
-                <h3 class="text-3xl font-serif text-on-surface"><?= $paidOrders ?></h3>
-            </div>
-            <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0px_20px_40px_rgba(77,70,53,0.04)] border border-outline-variant/10">
-                <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">Shipped Orders</p>
-                <h3 class="text-3xl font-serif text-on-surface"><?= $shippedOrders ?></h3>
-            </div>
-            <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0px_20px_40px_rgba(77,70,53,0.04)] border border-outline-variant/10">
-                <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">Delivered Orders</p>
-                <h3 class="text-3xl font-serif text-on-surface"><?= $deliveredOrders ?></h3>
-            </div>
+            <?php endforeach; ?>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">

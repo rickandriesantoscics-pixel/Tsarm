@@ -7,6 +7,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;700&amp;display=swap" rel="stylesheet" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
@@ -150,14 +152,17 @@
         <div class="relative group col-span-5">
             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1">First Name</label>
             <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtFirstName" maxlength="49" placeholder="Juan" type="text"/>
+            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Required</p>
         </div>
         <div class="relative group col-span-5">
             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1">Last Name</label>
             <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtLastName" maxlength="49" placeholder="Dela Cruz" type="text"/>
+            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Required</p>
         </div>
         <div class="relative group col-span-2">
             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1">Suffix</label>
-            <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtSuffix" maxlength="9" placeholder="Jr." type="text"/>
+            <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtSuffix" maxlength="4" placeholder="Jr." type="text"/>
+            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Optional</p>
         </div>
     </div>
 
@@ -165,10 +170,12 @@
                         <div class="relative group">
                             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1">Email</label>
                             <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtEmail" maxlength="99" placeholder="email@example.com" type="email"/>
+                            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Required</p>
                         </div>
                         <div class="relative group">
                             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1">Phone Number</label>
-                            <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtPhone" inputmode="numeric" maxlength="19" placeholder="09123456789" type="text"/>
+                            <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtPhone" inputmode="numeric" maxlength="11" placeholder="09123456789" type="tel"/>
+                            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Required</p>
                         </div>
                     </div>
 
@@ -176,10 +183,12 @@
                         <div class="relative group">
                             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1">House No. / Street</label>
                             <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtStreet" maxlength="254" placeholder="123 Rizal St." type="text"/>
+                            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Required</p>
                         </div>
                         <div class="relative group">
                             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1">Birthdate</label>
-                            <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface text-sm" id="txtBirthday" type="date"/>
+                            <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface text-sm" id="txtBirthday" placeholder="YYYY-MM-DD" autocomplete="off" type="text"/>
+                            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Optional</p>
                         </div>
                     </div>
 
@@ -187,26 +196,31 @@
                         <div class="relative group">
                             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1">Barangay</label>
                             <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtBarangay" maxlength="99" placeholder="Brgy. Sampaloc" type="text"/>
+                            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Required</p>
                         </div>
                         <div class="relative group">
                             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1">City / Municipality</label>
                             <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-2 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant" id="txtCity" maxlength="99" placeholder="Manila City" type="text"/>
+                            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Required</p>
                         </div>
                     </div>
 
                         <div class="relative group">
                             <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1" for="pass">Password</label>
                             <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-3 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant transition-colors" id="txtPassword" maxlength="254" name="pass" placeholder="••••••••••••" type="password"/>
-                            <button class="absolute right-0 bottom-3 text-on-surface-variant hover:text-primary transition-colors" type="button">
-                                <span class="material-symbols-outlined text-sm">visibility</span>
+                            <button class="absolute right-0 bottom-3 text-on-surface-variant hover:text-primary transition-colors" type="button" onclick="togglePasswordVisibility('txtPassword', 'iconPassword')" aria-label="Show password">
+                                <span class="material-symbols-outlined text-sm" id="iconPassword">visibility_off</span>
                             </button>
+                            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Required. Min 9 chars, 1 uppercase, 1 special char.</p>
                         </div>
 
-                        <div class="flex items-start gap-2 py-2">
-                            <input id="terms" type="checkbox" class="mt-[3px] w-3.5 h-3.5 rounded cursor-pointer accent-[#c29849]" style="position: static !important; opacity: 1 !important; pointer-events: auto !important; appearance: auto !important; -webkit-appearance: checkbox !important;" />
-                            <label class="text-xs text-on-surface-variant leading-relaxed m-0 p-0" for="terms" style="font-size: 0.75rem;">
-                                I agree to the <a class="text-primary hover:underline decoration-1 underline-offset-4" href="#">Terms of Service</a> and <a class="text-primary hover:underline decoration-1 underline-offset-4" href="#">Privacy Policy</a>.
-                            </label>
+                        <div class="relative group">
+                            <label class="block text-xs font-label text-on-surface-variant font-semibold tracking-wider uppercase mb-1" for="confirmPass">Confirm Password</label>
+                            <input class="w-full bg-transparent border-0 border-b border-outline-variant/40 py-3 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-outline-variant transition-colors" id="txtConfirmPassword" maxlength="254" name="confirmPass" placeholder="••••••••••••" type="password"/>
+                            <button class="absolute right-0 bottom-3 text-on-surface-variant hover:text-primary transition-colors" type="button" onclick="togglePasswordVisibility('txtConfirmPassword', 'iconConfirmPassword')" aria-label="Show confirm password">
+                                <span class="material-symbols-outlined text-sm" id="iconConfirmPassword">visibility_off</span>
+                            </button>
+                            <p class="mt-1 text-[10px] text-on-surface-variant opacity-70">* Required</p>
                         </div>
 
                         <div class="pt-6">
@@ -251,7 +265,6 @@
         </div>
     </footer>
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../Script/Service.js"></script>
 
